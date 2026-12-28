@@ -350,7 +350,8 @@ return -1;\
   int ret;
   int64_t duration;
 
-  char *cFilename = strdup(file.fileSystemRepresentation);
+  // fileSystemRepresentation decomposes accented letters, which must not happen to a URL.
+  char *cFilename = strdup([file containsString:@"://"] ? file.UTF8String : file.fileSystemRepresentation);
 
   AVFormatContext *pFormatCtx = NULL;
   ret = avformat_open_input(&pFormatCtx, cFilename, NULL, NULL);
